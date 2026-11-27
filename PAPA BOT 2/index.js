@@ -8,6 +8,7 @@ const axios = require('axios');
 const { handleUploadRequestWithDependencies } = require('./src/modules/render-uploader-service');
 
 const app = express();
+require('./src/modules/bot-funnel-groq-relay').mountGroqRelay(app, express);
 const UPLOAD_TMP_DIR = path.join(os.tmpdir(), 'papa-vk-uploader');
 const UPLOAD_RESULT_TTL_MS = 15 * 60 * 1000;
 const uploadResults = new Map();
